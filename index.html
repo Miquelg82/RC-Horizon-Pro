@@ -1,12 +1,31 @@
 <!DOCTYPE html>
-<!-- data-update="pending": shows the "Coming in update 0.21.0" notices. The day 0.21.0 is out on the store, change it to "live". -->
-<html lang="en" data-update="pending">
+<!-- What shows before and after update 0.21.0 is set at the end of style.css. -->
+<html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+// The browser's language on arrival. Coming from another page of this site, the visitor's own choice stays.
+(function(){
+  if(document.referrer.indexOf(location.origin+'/')===0)return;
+  var all=navigator.languages||[navigator.language||'en'];
+  for(var i=0;i<all.length;i++){
+    var l=all[i].slice(0,2).toLowerCase();
+    if(l==='en')return;
+    if(/^(es|fr|it|de)$/.test(l)){location.replace(l+'/'+location.hash);return}
+  }
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RC Horizon Pro: radio-control racing in VR for Meta Quest</title>
 <meta name="description" content="Stand on the drivers’ stand and race realistic 1:10 and 1:12 radio-control cars on asphalt, carpet and dirt. Free on Meta Quest 3 and 3S. Coming to Steam.">
 <link rel="canonical" href="https://rchorizonpro.com/">
+<link rel="alternate" hreflang="en" href="https://rchorizonpro.com/">
+<link rel="alternate" hreflang="es" href="https://rchorizonpro.com/es/">
+<link rel="alternate" hreflang="fr" href="https://rchorizonpro.com/fr/">
+<link rel="alternate" hreflang="it" href="https://rchorizonpro.com/it/">
+<link rel="alternate" hreflang="de" href="https://rchorizonpro.com/de/">
+<link rel="alternate" hreflang="x-default" href="https://rchorizonpro.com/">
+<meta property="og:locale" content="en_US">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RC Horizon Pro">
 <meta property="og:title" content="RC Horizon Pro: radio-control racing in VR for Meta Quest">
@@ -60,6 +79,7 @@
   <a class="logo" href="#top"><img src="img/logo-480.webp" width="480" height="58" alt="RC Horizon Pro, home"></a>
   <nav class="wide" aria-label="Main"><a href="#cars">Cars</a><a href="#circuits">Circuits</a><a href="#setup">Setup</a><a href="#racing">Racing</a><a href="#gallery">Gallery</a><a href="#platforms">Platforms</a><a href="#questions">FAQ</a></nav>
   <a class="btn small" href="https://www.meta.com/experiences/rc-horizon-pro/1486181484574536/">Get it free</a>
+  <details class="lang"><summary aria-label="Language: English"><img src="img/flag-en.svg" width="30" height="20" alt="">EN</summary><nav aria-label="Language"><a href="./" lang="en" hreflang="en" aria-current=true><img src="img/flag-en.svg" width="30" height="20" alt="">English</a><a href="es/" lang="es" hreflang="es"><img src="img/flag-es.svg" width="30" height="20" alt="">Español</a><a href="fr/" lang="fr" hreflang="fr"><img src="img/flag-fr.svg" width="30" height="20" alt="">Français</a><a href="it/" lang="it" hreflang="it"><img src="img/flag-it.svg" width="30" height="20" alt="">Italiano</a><a href="de/" lang="de" hreflang="de"><img src="img/flag-de.svg" width="30" height="20" alt="">Deutsch</a></nav></details>
   <details class="menu"><summary>Menu</summary><nav aria-label="Menu"><a href="#cars">Cars</a><a href="#circuits">Circuits</a><a href="#setup">Setup</a><a href="#racing">Racing</a><a href="#gallery">Gallery</a><a href="#platforms">Platforms</a><a href="#questions">FAQ</a><a href="https://www.meta.com/experiences/rc-horizon-pro/1486181484574536/">Get it free</a></nav></details>
 </header>
 <main id="main">
@@ -95,10 +115,9 @@
 
 <section class="trailer" id="trailer" aria-label="Trailer">
   <figure>
-    <!-- TRAILER: when it is ready, put trailer.mp4 next to this file, delete the img and figcaption below, and use this line instead:
-    <video controls playsinline preload="none" poster="img/pa1-overview-1920.webp"><source src="trailer.mp4" type="video/mp4"></video> -->
-    <img src="img/pa1-overview-1280.webp" srcset="img/pa1-overview-640.webp 640w, img/pa1-overview-1280.webp 1280w, img/pa1-overview-1920.webp 1920w" sizes="(max-width:1280px) 94vw, 1240px" width="1920" height="1080" alt="The PA1 circuit from the drivers’ stand, with eight cars on the straight" loading="lazy">
-    <figcaption>New trailer coming soon</figcaption>
+    <div class="live player"><video controls playsinline preload="none" width="1280" height="720" poster="img/pa1-overview-1280.webp" data-play="Play the trailer" aria-label="RC Horizon Pro trailer, one minute, with music"><source src="trailer.mp4" type="video/mp4"></video></div>
+    <div class="pending"><img src="img/pa1-overview-1280.webp" srcset="img/pa1-overview-640.webp 640w, img/pa1-overview-1280.webp 1280w, img/pa1-overview-1920.webp 1920w" sizes="(max-width:1280px) 94vw, 1240px" width="1920" height="1080" alt="The PA1 circuit from the drivers’ stand, with eight cars on the straight" loading="lazy"></div>
+    <figcaption class="pending">New trailer coming soon</figcaption>
   </figure>
 </section>
 
@@ -348,6 +367,7 @@
     <li><a href="mailto:rchorizonpro@outlook.com">Support</a></li>
     <li><a href="privacy.html">Privacy policy</a></li>
   </ul>
+  <nav class="langs" aria-label="Language"><a href="./" lang="en" hreflang="en" aria-current=true><img src="img/flag-en.svg" width="30" height="20" alt="">English</a><a href="es/" lang="es" hreflang="es"><img src="img/flag-es.svg" width="30" height="20" alt="">Español</a><a href="fr/" lang="fr" hreflang="fr"><img src="img/flag-fr.svg" width="30" height="20" alt="">Français</a><a href="it/" lang="it" hreflang="it"><img src="img/flag-it.svg" width="30" height="20" alt="">Italiano</a><a href="de/" lang="de" hreflang="de"><img src="img/flag-de.svg" width="30" height="20" alt="">Deutsch</a></nav>
   <p>© 2026 MiVirtual Studios. Meta Quest is a trademark of Meta Platforms, Inc. Steam is a trademark of Valve Corporation. Every car and circuit in the game is an original design.</p>
 </footer>
 <script src="gallery.js" defer></script>
