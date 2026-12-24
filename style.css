@@ -227,5 +227,5 @@ footer p{max-width:80ch}
 @media (max-width:480px){main .btn{padding:15px 18px;font-size:18px}.sheet dl{grid-template-columns:1fr;gap:18px}.hero .btn{display:block}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
-/* Update 0.21.0: still to come. */
-.live{display:none}
+/* Update 0.21.0: out. */
+.pending{display:none!important}
